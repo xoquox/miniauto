@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mini-auto:maintenance:1",
+  "description": "Geschützte Wartungsschnittstelle, getrennt von lesender App-API. SSID-Längen zusätzlich in UTF-8-Bytes prüfen. POST maximal 1024 Byte.",
+  "type": "object",
+  "$defs": {
+    "settings_write": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "address",
+        "poll_interval_ms",
+        "meter_enabled",
+        "forward_is_discharge"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "address": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "poll_interval_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 10000
+        },
+        "meter_enabled": {
+          "type": "boolean"
+        },
+        "forward_is_discharge": {
+          "type": "boolean"
+        },
+        "home_ssid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "home_password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 63
+        }
+      },
+      "dependentRequired": {
+        "home_ssid": [
+          "home_password"
+        ],
+        "home_password": [
+          "home_ssid"
+        ]
+      }
+    },
+    "access_write": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "ap_password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 63
+        },
+        "web_password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        }
+      },
+      "description": "Kennwörter ohne Steuerzeichen, Länge zusätzlich in UTF-8-Bytes prüfen. Ausgelassene Felder beibehalten; nach Speicherung Neustart. Keine Kennwörter in Statusantworten."
+    },
+    "mqtt_write": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "host",
+        "port",
+        "username"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "host": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9._-]*$"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "description": "TCP-Broker. Ausgelassenes Kennwort bleibt erhalten; leeres Kennwort löscht es. Nach Speicherung Neustart. Keine Kennwörter in Statusantworten."
+    },
+    "range_write": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "enabled",
+        "learning_enabled",
+        "reference_range_km",
+        "reserve_km",
+        "basis"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "learning_enabled": {
+          "type": "boolean"
+        },
+        "reference_range_km": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "reserve_km": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "basis": {
+          "enum": [
+            "manufacturer",
+            "own_start"
+          ]
+        },
+        "reset_learning": {
+          "type": "boolean"
+        }
+      },
+      "description": "Aktiv benötigt Referenz >=1 km; Reserve kleiner als Referenz. Neue Referenz/Quelle oder reset_learning setzt Lerndaten zurück. Pausiertes Lernen behält gelernte Werte. Kein automatischer Neustart."
+    },
+    "wifi_write": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "home_ssid",
+        "home_password"
+      ],
+      "properties": {
+        "home_ssid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "home_password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 63
+        }
+      }
+    },
+    "wifi_scan": {
+      "type": "object",
+      "required": [
+        "state",
+        "networks"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "idle",
+            "scanning",
+            "complete",
+            "failed"
+          ]
+        },
+        "networks": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "required": [
+              "ssid",
+              "rssi_dbm",
+              "secured"
+            ],
+            "properties": {
+              "ssid": {
+                "type": "string"
+              },
+              "rssi_dbm": {
+                "type": "integer"
+              },
+              "secured": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

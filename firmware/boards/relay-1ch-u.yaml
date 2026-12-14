@@ -1,0 +1,9 @@
+# ESP32-S3-Relay-1CH-U: nach Hersteller-Schaltplan, noch keine Hardwareabnahme.
+packages:
+  base: !include ../mini-auto.yaml
+substitutions:
+  device_name: mini-auto-relay
+  board_profile: relay_1ch_u
+  uart_tx: GPIO17
+  uart_rx: GPIO18
+  uart_direction: GPIO21

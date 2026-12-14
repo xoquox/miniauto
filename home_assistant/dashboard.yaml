@@ -1,0 +1,33 @@
+title: Miniauto
+views:
+  - title: Fahrzeug
+    path: fahrzeug
+    cards:
+      - type: entities
+        title: Batterie und Reichweite
+        entities:
+          - sensor.mini_auto_ladezustand_schatzung
+          - sensor.mini_auto_restreichweite_schatzung
+          - sensor.mini_auto_reichweite_grundlage
+          - sensor.mini_auto_batteriespannung
+          - sensor.mini_auto_batterieleistung
+          - sensor.mini_auto_batterietemperatur
+          - binary_sensor.mini_auto_laden_aktiv
+          - binary_sensor.mini_auto_batteriedaten_aktuell
+      - type: entities
+        title: Fahrt
+        entities:
+          - sensor.mini_auto_fahrt_status
+          - sensor.mini_auto_fahrtstrecke_gespeichert
+          - sensor.mini_auto_fahrtenergie_entladung
+          - sensor.mini_auto_verbrauch_fahrt_durchschnitt
+          - sensor.mini_auto_verbrauch_gesamt_durchschnitt
+          - sensor.mini_auto_fahrtdauer_erfasst
+          - sensor.mini_auto_fahrt_datenabdeckung
+          - sensor.mini_auto_vorherige_fahrtstrecke
+      - type: entities
+        title: Verbindung
+        entities:
+          - sensor.mini_auto_batteriedaten_alter
+          - binary_sensor.mini_auto_radio_fahrtubertragung
+          - binary_sensor.mini_auto_reichweite_gultig

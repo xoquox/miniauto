@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "device_id": "mini_auto_simulator",
+  "boot_id": "1adc21aa-62b6-4f90-a80f-63312fb73444",
+  "sequence": 0,
+  "uptime_ms": 0,
+  "demo": true,
+  "battery": {
+    "voltage_v": 74.2,
+    "current_a": 18.0,
+    "power_w": 1335.6,
+    "soc_percent": 67.0,
+    "temperature_c": 21.0,
+    "age_ms": 0,
+    "state": "fresh",
+    "source": "simulator"
+  },
+  "ignition": null,
+  "scenario": "fahrt",
+  "gps_replay": {
+    "valid": true,
+    "speed_mps": 8.0
+  }
+}

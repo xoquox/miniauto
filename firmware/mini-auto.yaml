@@ -1,0 +1,140 @@
+# Entwicklungsvorlage: unbestätigte Pins verhindern absichtlich einen Flashbuild.
+# Lokale substitutions über board.local.yaml ergänzen, nicht raten.
+substitutions:
+  uart_tx: NICHT_VERIFIZIERT
+  uart_rx: NICHT_VERIFIZIERT
+  uart_direction: NICHT_VERIFIZIERT
+  device_name: mini-auto
+  board_profile: NICHT_VERIFIZIERT
+esphome:
+  name: ${device_name}
+  friendly_name: Mini Auto
+  min_version: 2026.11.2
+  compile_process_limit: 2
+  project:
+    name: xoquox.mini_auto
+    version: 0.5.0
+esp32:
+  variant: ESP32S3
+  framework:
+    type: esp-idf
+logger:
+  level: WARN
+  baud_rate: 0
+api:
+  encryption:
+    key: !secret api_encryption_key
+  reboot_timeout: 0s
+mqtt:
+  id: home_mqtt
+  broker: 127.0.0.1
+  enable_on_boot: false
+  reboot_timeout: 0s
+  discovery: true
+  discovery_unique_id_generator: mac
+  discovery_object_id_generator: device_name
+  log_topic: null
+  publish_nan_as_none: true
+  idf_send_async: true
+  max_payload_size: 8192
+ota:
+  - platform: esphome
+    id: ota_native
+    password: !secret ota_password
+  - platform: web_server
+    id: ota_web
+wifi:
+  ssid: !secret home_ssid
+  password: !secret home_password
+  reboot_timeout: 0s
+  post_connect_roaming: false
+  ap:
+    ssid: MiniAuto
+    password: !secret ap_password
+    ap_mode: always_on
+    manual_ip:
+      static_ip: 192.168.50.1
+      gateway: 192.168.50.1
+      subnet: 255.255.255.0
+external_components:
+  - source:
+      type: local
+      path: components
+uart:
+  tx_pin: ${uart_tx}
+  rx_pin: ${uart_rx}
+  flow_control_pin: ${uart_direction}
+  baud_rate: 115200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+sensor:
+  - platform: mini_auto
+    address: 1
+    board_profile: ${board_profile}
+    meter_enabled: false
+    web_username: !secret web_username
+    web_password: !secret web_password
+    ota_ids: [ota_native, ota_web]
+    forward_is_discharge: true # Am Shunt vor Live-Nutzung verifizieren!
+    voltage:
+      name: Batteriespannung
+    current:
+      name: Batteriestrom Entladung positiv
+    power:
+      name: Batterieleistung
+    temperature:
+      name: Batterietemperatur
+    soc:
+      name: Ladezustand Schätzung
+    data_age:
+      name: Batteriedaten Alter
+    fresh:
+      name: Batteriedaten aktuell
+    charging:
+      name: Laden aktiv
+    range_km:
+      name: Restreichweite Schätzung
+    learned_consumption:
+      name: Verbrauch Erfahrungswert
+    learning_windows:
+      name: Reichweite Lernabschnitte
+      entity_category: diagnostic
+    radio_distance:
+      name: Fahrtstrecke Radio
+    range_valid:
+      name: Reichweite gültig
+      entity_category: diagnostic
+    radio_connected:
+      name: Radio Fahrtübertragung
+      entity_category: diagnostic
+    range_basis:
+      name: Reichweite Grundlage
+      entity_category: diagnostic
+
+    instant_consumption:
+      name: Verbrauch aktuell
+    trip_consumption:
+      name: Verbrauch Fahrt Durchschnitt
+    total_consumption:
+      name: Verbrauch Gesamt Durchschnitt
+    trip_km:
+      name: Fahrtstrecke gespeichert
+    trip_energy:
+      name: Fahrtenergie Entladung
+    trip_duration:
+      name: Fahrtdauer erfasst
+    total_km:
+      name: Gesamtstrecke zugeordnet
+    park_energy:
+      name: Parkenergie Entladung
+    charge_energy:
+      name: Ladeenergie erfasst
+    trip_coverage:
+      name: Fahrt Datenabdeckung
+    trip_status:
+      name: Fahrt Status
+    last_trip_km:
+      name: Vorherige Fahrtstrecke
+    last_trip_consumption:
+      name: Vorheriger Fahrtdurchschnitt

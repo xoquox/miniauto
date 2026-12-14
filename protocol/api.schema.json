@@ -1,0 +1,710 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mini-auto:api:1",
+  "description": "Mini Auto: gemeinsamer API-Vertrag, Version 1",
+  "$defs": {
+    "telemetry": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "device_id",
+        "boot_id",
+        "sequence",
+        "uptime_ms",
+        "demo",
+        "battery",
+        "ignition"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "device_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "demo": {
+          "type": "boolean"
+        },
+        "battery": {
+          "type": "object",
+          "required": [
+            "voltage_v",
+            "current_a",
+            "power_w",
+            "soc_percent",
+            "temperature_c",
+            "age_ms",
+            "state",
+            "source"
+          ],
+          "properties": {
+            "voltage_v": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 120
+            },
+            "current_a": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -400,
+              "maximum": 400
+            },
+            "power_w": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -48000,
+              "maximum": 48000
+            },
+            "soc_percent": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "temperature_c": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -100,
+              "maximum": 150
+            },
+            "age_ms": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "state": {
+              "enum": [
+                "fresh",
+                "stale",
+                "disconnected",
+                "unavailable"
+              ]
+            },
+            "source": {
+              "enum": [
+                "kg140f",
+                "simulator"
+              ]
+            }
+          }
+        },
+        "ignition": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "range": {
+          "type": "object",
+          "required": [
+            "model_version",
+            "estimated_km",
+            "valid",
+            "state",
+            "basis",
+            "age_ms",
+            "full_range_km",
+            "reserve_km",
+            "learned_windows",
+            "learned_wh_km"
+          ],
+          "properties": {
+            "model_version": {
+              "const": 1
+            },
+            "estimated_km": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "state": {
+              "enum": [
+                "not_configured",
+                "disabled",
+                "estimated",
+                "battery_unavailable"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "manufacturer",
+                "own_start",
+                "learning",
+                "learned"
+              ]
+            },
+            "age_ms": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "full_range_km": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "reserve_km": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "learned_windows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "learned_wh_km": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 5,
+              "maximum": 2000
+            }
+          }
+        },
+        "radio": {
+          "type": "object",
+          "required": [
+            "connected",
+            "gps_valid",
+            "distance_m",
+            "age_ms"
+          ],
+          "properties": {
+            "connected": {
+              "type": "boolean"
+            },
+            "gps_valid": {
+              "type": "boolean"
+            },
+            "distance_m": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "age_ms": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "computer": {
+          "$ref": "#/$defs/computer"
+        }
+      }
+    },
+    "info": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "device_id",
+        "boot_id",
+        "sequence",
+        "uptime_ms",
+        "demo",
+        "firmware",
+        "capabilities",
+        "tailgate_enabled"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "device_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "demo": {
+          "type": "boolean"
+        },
+        "firmware": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 16
+        },
+        "tailgate_enabled": {
+          "const": false
+        }
+      }
+    },
+    "radio-telemetry": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "session_id",
+        "trip_id",
+        "distance_m",
+        "sequence",
+        "gps_valid",
+        "speed_mps",
+        "accuracy_m"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "trip_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "distance_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000.0
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "gps_valid": {
+          "type": "boolean"
+        },
+        "speed_mps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "gps_valid": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speed_mps": {
+                "type": "number"
+              },
+              "accuracy_m": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trips": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "session_id",
+        "trip_id",
+        "distance_m",
+        "discharge_wh",
+        "charge_wh",
+        "complete"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "trip_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "distance_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000.0
+        },
+        "discharge_wh": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000.0
+        },
+        "charge_wh": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000.0
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "radio-session-request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "request_id"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        }
+      }
+    },
+    "radio-upload-v1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "server_boot_id",
+        "trip_id",
+        "sequence",
+        "distance_m",
+        "gps_valid",
+        "gps_age_ms",
+        "speed_mps",
+        "accuracy_m"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "server_boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "trip_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "distance_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "gps_valid": {
+          "type": "boolean"
+        },
+        "gps_age_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "speed_mps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 30
+        },
+        "accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "gps_valid": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "gps_age_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3000
+              },
+              "speed_mps": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30
+              },
+              "accuracy_m": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 25
+              }
+            }
+          }
+        }
+      ]
+    },
+    "computer-trip": {
+      "type": "object",
+      "required": [
+        "id",
+        "incomplete",
+        "distance_m",
+        "discharge_wh",
+        "charge_wh",
+        "duration_s",
+        "matched_m",
+        "matched_s",
+        "average_wh_km",
+        "average_kmh"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "incomplete": {
+          "type": "boolean"
+        },
+        "distance_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "discharge_wh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "charge_wh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "matched_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "matched_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "average_wh_km": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "average_kmh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        }
+      }
+    },
+    "computer": {
+      "type": "object",
+      "required": [
+        "version",
+        "state",
+        "current_wh_km",
+        "trip",
+        "last_trip",
+        "total_matched_m",
+        "total_average_wh_km",
+        "total_discharge_wh",
+        "parked_wh",
+        "charge_wh",
+        "unsaved"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "state": {
+          "enum": [
+            "no_trip",
+            "active",
+            "interrupted",
+            "provisional_end"
+          ]
+        },
+        "current_wh_km": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "trip": {
+          "$ref": "#/$defs/computer-trip"
+        },
+        "last_trip": {
+          "$ref": "#/$defs/computer-trip"
+        },
+        "total_matched_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "total_average_wh_km": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "total_discharge_wh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "parked_wh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "charge_wh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "unsaved": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

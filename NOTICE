@@ -1,0 +1,29 @@
+Miniauto
+Copyright (c) 2026 Christian Ehehalt
+
+Der eigene Quellcode und die eigene Dokumentation stehen unter MIT (LICENSE).
+Mitgelieferte Fremddateien behalten ihre Urheber- und Lizenzhinweise.
+
+ESPHome 2026.11.2:
+  Copyright (c) 2019 ESPHome.
+  C++-Laufzeit: GNU GPLv3; Python und übrige Teile: MIT.
+  Vollständiger Lizenztext: LICENSES/ESPHome.txt.
+  Quelle: https://github.com/esphome/esphome/tree/2026.11.2
+  Die kombinierte Firmware mit ESPHome-Laufzeit unterliegt GPLv3.
+
+Kotlin 2.2.21:
+  Apache License 2.0 und Copyright-/Drittanbieterhinweise in
+  android/app/src/main/assets/licenses/Kotlin-LICENSE.txt und
+  android/app/src/main/assets/licenses/Kotlin-COPYRIGHT.txt und
+  android/app/src/main/assets/licenses/Kotlin-NOTICE.txt.
+
+Gradle Wrapper:
+  Copyright (c) 2015-2021 the original authors.
+  Apache License 2.0; LICENSES/Apache-2.0.txt.
+
+JUNCTEK-Protokollreferenz tfyoung/esphome-junctek_kgf:
+  Copyright (c) 2021 tfyoung, MIT.
+  Lizenzhinweis: LICENSES/JUNCTEK-reference.txt.
+  Der Miniauto-Parser ist eigenständig implementiert.
+
+Abhängigkeiten, Versionsstände und Quellen: docs/THIRD_PARTY.md.

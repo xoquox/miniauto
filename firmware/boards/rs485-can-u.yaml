@@ -1,0 +1,10 @@
+# ESP32-S3-RS485-CAN-U: gleicher RS485-UART laut dessen eigenem Schaltplan.
+# CAN bleibt unbenutzt. Kein Relais oder externer GPIO-Ausgang.
+packages:
+  base: !include ../mini-auto.yaml
+substitutions:
+  device_name: mini-auto-can
+  board_profile: rs485_can_u
+  uart_tx: GPIO17
+  uart_rx: GPIO18
+  uart_direction: GPIO21
